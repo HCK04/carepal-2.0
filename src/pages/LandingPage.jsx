@@ -35,7 +35,7 @@ export default function LandingPage() {
         {/* Video background — hero_video.mp4 must be inside /public folder */}
         <video
           className="absolute inset-0 w-full h-full object-cover"
-          src="./hero_video.mp4"
+          src="/hero_video.mp4"
           autoPlay
           muted
           loop
