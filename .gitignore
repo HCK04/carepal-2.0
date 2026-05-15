@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+*.log
+.claude/
+PRESENTATION_PREP.txt
+PRESENTATION_SCRIPT.txt
+PRESENTATION_SLIDES_COPY.txt
+*.pdf

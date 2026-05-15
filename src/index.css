@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    /* Prevent elastic overscroll on iOS at root level */
+    overscroll-behavior: none;
+  }
+
+  body {
+    @apply bg-surface-base text-ink font-sans;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+    /* Remove tap highlight on mobile */
+    -webkit-tap-highlight-color: transparent;
+    /* Prevent double-tap zoom */
+    touch-action: manipulation;
+  }
+
+  /* Smooth momentum scrolling on iOS for all scroll containers */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dark body {
+    @apply bg-dark-base text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink/10 rounded-full;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-card rounded-4xl shadow-card transition-shadow duration-300 ease-smooth;
+  }
+  .dark .card {
+    background: #222029;
+    box-shadow: 0 2px 8px -2px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.05);
+  }
+
+  .card-hover {
+    @apply hover:shadow-card-hover;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-sage-400 text-white
+           font-medium text-sm tracking-tight
+           transition-all duration-200 ease-smooth
+           hover:bg-sage-500 active:scale-[0.97] active:-translate-y-[1px];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl text-ink-secondary
+           text-sm font-medium
+           transition-all duration-200 ease-smooth
+           hover:bg-surface-raised hover:text-ink active:scale-[0.97];
+  }
+  .dark .btn-ghost {
+    @apply text-white/50 hover:bg-white/5 hover:text-white/80;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium
+           text-ink-secondary cursor-pointer select-none
+           transition-all duration-200 ease-smooth
+           hover:bg-surface-raised hover:text-ink;
+  }
+  .dark .nav-item {
+    @apply text-white/40 hover:bg-white/5 hover:text-white/80;
+  }
+  .nav-item.active {
+    @apply bg-sage-50 text-sage-500;
+  }
+  .dark .nav-item.active {
+    background: rgba(77,139,110,0.15);
+    @apply text-sage-300;
+  }
+
+  .stat-label {
+    @apply text-xs font-medium text-ink-muted uppercase tracking-widest;
+  }
+  .dark .stat-label {
+    @apply text-white/30;
+  }
+
+  .emotion-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-mask-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

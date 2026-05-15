@@ -1,0 +1,11 @@
+{
+    "temp": 25.2,
+    "humidity": 58,
+    "light": 62,
+    "noise": 28,
+    "presence": true,
+    "btn1": false,
+    "btn2": false,
+    "btn2_long": false,
+    "updated_at": 0
+}
